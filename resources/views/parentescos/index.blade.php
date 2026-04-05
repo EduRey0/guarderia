@@ -1,0 +1,70 @@
+@extends("layouts.template")
+
+@section("content")
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-lg border-0">
+
+            <div class="card-header bg-success text-white text-center">
+                <h4 class="mb-0">Lista de Parentezcos</h4>
+            </div>
+
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-end mb-3">
+                    <a class="btn btn-success" href="{{ route('parentezcos.create') }}">
+                        Registrar
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped align-middle text-center">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>No</th>
+                                <th>ID Parentezco</th>
+                                <th>Nombre</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @forelse($parentescos as $parentezco)
+                                <tr>
+                                    <td class="fw-bold">{{ $loop->iteration }}</td>
+                                    <td>{{ $parentezco->id_parentezco }}</td>
+                                    <td>{{ $parentezco->nombre }}</td>
+
+                                    <td>
+                                        <div class="d-flex justify-content-center gap-2">
+                                            <a class="btn btn-warning btn-sm"
+                                               href="{{ route('parentezcos.edit', $parentezco) }}">
+                                                Editar
+                                            </a>
+
+                                            <form action="{{ route('parentezcos.destroy', $parentezco) }}" method="POST">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                    onclick="return confirm('¿Seguro que deseas eliminar este parentezco?')">
+                                                    Eliminar
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="4">No hay parentezcos registrados.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@endsection
