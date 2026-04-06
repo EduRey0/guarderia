@@ -10,10 +10,9 @@
     <div class="container mt-5">
         <h1 class="mb-4">Editar Familiar</h1>
 
-        <form action="{{ route('familiares.update', $familiar->id_fam) }}" method="POST">
+            <form action="{{ route('familiares.update', $familiar->id_fam) }}" method="POST">
             @csrf
             @method('PUT')
-
             <div class="mb-3">
                 <label class="form-label">ID Familiar</label>
                 <input type="number" class="form-control" value="{{ $familiar->id_fam }}" disabled>

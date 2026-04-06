@@ -11,7 +11,6 @@ class Alergia extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'id_alergia',
         'id_ingrediente',
         'id_ninio'
     ];

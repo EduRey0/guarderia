@@ -10,7 +10,7 @@
     <div class="container mt-5">
         <h1 class="mb-4">Editar Parentezco</h1>
 
-        <form action="{{ route('parentescos.update', $parentezco->id_parentezco) }}" method="POST">
+        <form action="{{ route('parentescos.update', ['parentesco' => request()->route('parentesco')]) }}" method="POST">
             @csrf
             @method('PUT')
 

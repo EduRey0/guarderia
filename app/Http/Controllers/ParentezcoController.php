@@ -35,21 +35,18 @@ class ParentezcoController extends Controller
         return view('parentescos.show', compact('parentezco'));
     }
 
-    public function edit(Parentezco $parentezco)
+   public function edit($id)
     {
-        return view('parentescos.edit', compact('parentezco'));
+        $parentezco = Parentezco::findOrFail($id);
+        return view('parentescos.edit', compact('parentezco', 'id'));
     }
 
-    public function update(Request $request, Parentezco $parentezco)
+    public function update(Request $request, $id)
     {
-        $data = $request->validate([
-            'nombre' => 'required|string|max:100'
-        ]);
+        $parentezco = Parentezco::findOrFail($id);
+        $parentezco->update($request->all());
 
-        $parentezco->update($data);
-
-        return redirect()->route('parentescos.index')
-            ->with('success', 'Parentezco actualizado correctamente');
+        return redirect()->route('parentescos.index');
     }
 
     public function destroy(Parentezco $parentezco)

@@ -3,79 +3,52 @@
 @section("content")
 
 <div class="row justify-content-center">
-    <div class="col-md-11">
+    <div class="col-md-8">
         <div class="card shadow-lg border-0">
-
-            <div class="card-header bg-success text-white text-center">
-                <h4 class="mb-0">Lista de Familiares</h4>
+            <div class="card-header bg-warning text-dark text-center">
+                <h4 class="mb-0">Editar Familiar</h4>
             </div>
 
             <div class="card-body p-4">
+                <form action="{{ route('familiares.update', ['familiar' => $familiar->getKey()]) }}" method="POST">
+                    @csrf
+                    @method('PUT')
 
-                <div class="d-flex justify-content-end mb-3">
-                    <a class="btn btn-success" href="{{ route('familiares.create') }}">
-                        Registrar
-                    </a>
-                </div>
+                    <div class="mb-3">
+                        <label class="form-label">ID Familiar</label>
+                        <input type="text" name="id_fam" class="form-control" value="{{ $familiar->id_fam }}" readonly>
+                    </div>
 
-                <div class="table-responsive">
-                    <table class="table table-hover table-striped align-middle text-center">
-                        <thead class="table-dark">
-                            <tr>
-                                <th>No</th>
-                                <th>ID Familiar</th>
-                                <th>ID Persona</th>
-                                <th>DNI</th>
-                                <th>Dirección</th>
-                                <th>ID Parentezco</th>
-                                <th>ID Niño</th>
-                                <th>Acciones</th>
-                            </tr>
-                        </thead>
+                    <div class="mb-3">
+                        <label class="form-label">ID Persona</label>
+                        <input type="text" name="id_persona" class="form-control" value="{{ $familiar->id_persona }}">
+                    </div>
 
-                        <tbody>
-                            @forelse($familiares as $familiar)
-                                <tr>
-                                    <td class="fw-bold">{{ $loop->iteration }}</td>
-                                    <td>{{ $familiar->id_fam }}</td>
-                                    <td>{{ $familiar->id_persona }}</td>
-                                    <td>
-                                        <span class="badge bg-info text-dark">
-                                            {{ $familiar->DNI }}
-                                        </span>
-                                    </td>
-                                    <td>{{ $familiar->dir }}</td>
-                                    <td>{{ $familiar->id_parentezco }}</td>
-                                    <td>{{ $familiar->id_ninio }}</td>
+                    <div class="mb-3">
+                        <label class="form-label">DNI</label>
+                        <input type="text" name="DNI" class="form-control" value="{{ $familiar->DNI }}">
+                    </div>
 
-                                    <td>
-                                        <div class="d-flex justify-content-center gap-2">
-                                            <a class="btn btn-warning btn-sm"
-                                               href="{{ route('familiares.edit', $familiar) }}">
-                                                Editar
-                                            </a>
+                    <div class="mb-3">
+                        <label class="form-label">Dirección</label>
+                        <input type="text" name="dir" class="form-control" value="{{ $familiar->dir }}">
+                    </div>
 
-                                            <form action="{{ route('familiares.destroy', $familiar) }}" method="POST">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="btn btn-danger btn-sm"
-                                                    onclick="return confirm('¿Seguro que deseas eliminar este familiar?')">
-                                                    Eliminar
-                                                </button>
-                                            </form>
-                                        </div>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="8">No hay familiares registrados.</td>
-                                </tr>
-                            @endforelse
-                        </tbody>
+                    <div class="mb-3">
+                        <label class="form-label">ID Parentezco</label>
+                        <input type="text" name="id_parentezco" class="form-control" value="{{ $familiar->id_parentezco }}">
+                    </div>
 
-                    </table>
-                </div>
+                    <div class="mb-3">
+                        <label class="form-label">ID Niño</label>
+                        <input type="text" name="id_ninio" class="form-control" value="{{ $familiar->id_ninio }}">
+                    </div>
 
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ route('familiares.index') }}" class="btn btn-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-warning">Actualizar</button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>

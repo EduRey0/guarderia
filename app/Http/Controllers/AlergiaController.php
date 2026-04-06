@@ -18,19 +18,18 @@ class AlergiaController extends Controller
         return view('alergias.create');
     }
 
-    public function store(Request $request)
-    {
-        $data = $request->validate([
-            'id_alergia' => 'required',
-            'id_ingrediente' => 'required',
-            'id_ninio' => 'required'
-        ]);
+   public function store(Request $request)
+{
+    $data = $request->validate([
+        'id_ingrediente' => 'required',
+        'id_ninio' => 'required'
+    ]);
 
-        Alergia::create($data);
+    Alergia::create($data);
 
-        return redirect()->route('alergias.index')
-            ->with('success', 'Alergia registrada correctamente');
-    }
+    return redirect()->route('alergias.index')
+        ->with('success', 'Alergia registrada correctamente');
+}
 
     public function show(Alergia $alergia)
     {

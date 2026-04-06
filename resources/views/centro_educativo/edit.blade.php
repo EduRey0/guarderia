@@ -10,23 +10,23 @@
     <div class="container mt-5">
         <h1 class="mb-4">Editar Centro Educativo</h1>
 
-        <form action="{{ route('centro_educativo.update', $centro->id_centro) }}" method="POST">
+        <form action="{{ route('centro_educativo.update', $centro_educativo->id_centro) }}" method="POST">
             @csrf
             @method('PUT')
 
             <div class="mb-3">
                 <label class="form-label">ID Centro</label>
-                <input type="number" class="form-control" value="{{ $centro->id_centro }}" disabled>
+                <input type="number" class="form-control" value="{{ $centro_educativo->id_centro }}" disabled>
             </div>
 
             <div class="mb-3">
                 <label class="form-label">Nombre</label>
-                <input type="text" name="nom" class="form-control" value="{{ $centro->nom }}" required>
+                <input type="text" name="nom" class="form-control" value="{{ $centro_educativo->nom }}" required>
             </div>
 
             <div class="mb-3">
                 <label class="form-label">Costo</label>
-                <input type="number" step="0.01" name="costo" class="form-control" value="{{ $centro->costo }}" required>
+                <input type="number" step="0.01" name="costo" class="form-control" value="{{ $centro_educativo->costo }}" required>
             </div>
 
             <button type="submit" class="btn btn-primary">Actualizar</button>

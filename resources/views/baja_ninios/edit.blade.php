@@ -10,28 +10,28 @@
     <div class="container mt-5">
         <h1 class="mb-4">Editar Baja Niño</h1>
 
-        <form action="{{ route('baja_ninios.update', $baja->id_baja) }}" method="POST">
+        <form action="{{ route('baja_ninios.update', $baja_ninio->id_baja) }}" method="POST">
             @csrf
             @method('PUT')
 
             <div class="mb-3">
                 <label class="form-label">ID Baja</label>
-                <input type="number" class="form-control" value="{{ $baja->id_baja }}" disabled>
+                <input type="number" class="form-control" value="{{ $baja_ninio->id_baja }}" disabled>
             </div>
 
             <div class="mb-3">
                 <label class="form-label">ID Niño</label>
-                <input type="number" name="id_ninio" class="form-control" value="{{ $baja->id_ninio }}" required>
+                <input type="number" name="id_ninio" class="form-control" value="{{ $baja_ninio->id_ninio }}" required>
             </div>
 
             <div class="mb-3">
                 <label class="form-label">Motivo</label>
-                <input type="text" name="motivo" class="form-control" value="{{ $baja->motivo }}" required>
+                <input type="text" name="motivo" class="form-control" value="{{ $baja_ninio->motivo }}" required>
             </div>
 
             <div class="mb-3">
                 <label class="form-label">Fecha</label>
-                <input type="date" name="fecha" class="form-control" value="{{ $baja->fecha }}" required>
+                <input type="date" name="fecha" class="form-control" value="{{ $baja_ninio->fecha }}" required>
             </div>
 
             <button type="submit" class="btn btn-primary">Actualizar</button>

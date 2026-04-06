@@ -13,7 +13,7 @@
             <div class="card-body p-4">
 
                 <div class="d-flex justify-content-end mb-3">
-                    <a class="btn btn-success" href="{{ route('parentezcos.create') }}">
+                    <a class="btn btn-success" href="{{ route('parentescos.create') }}">
                         Registrar
                     </a>
                 </div>
@@ -39,11 +39,11 @@
                                     <td>
                                         <div class="d-flex justify-content-center gap-2">
                                             <a class="btn btn-warning btn-sm"
-                                               href="{{ route('parentezcos.edit', $parentezco) }}">
+                                               href="{{ route('parentescos.edit', $parentezco) }}">
                                                 Editar
                                             </a>
 
-                                            <form action="{{ route('parentezcos.destroy', $parentezco) }}" method="POST">
+                                            <form action="{{ route('parentescos.destroy', $parentezco) }}" method="POST">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-danger btn-sm"
@@ -56,7 +56,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4">No hay parentezcos registrados.</td>
+                                    <td colspan="4">No hay parentescos registrados.</td>
                                 </tr>
                             @endforelse
                         </tbody>
