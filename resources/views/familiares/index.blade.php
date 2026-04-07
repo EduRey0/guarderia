@@ -2,54 +2,53 @@
 
 @section("content")
 
-<div class="row justify-content-center">
-    <div class="col-md-8">
-        <div class="card shadow-lg border-0">
-            <div class="card-header bg-warning text-dark text-center">
-                <h4 class="mb-0">Editar Familiar</h4>
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-success text-white text-center">
+            <h3 class="mb-0">Lista de Familiares</h3>
+        </div>
+
+        <div class="card-body">
+            <div class="mb-3 text-end">
+                <a href="{{ route('familiares.create') }}" class="btn btn-success">Registrar</a>
             </div>
 
-            <div class="card-body p-4">
-                <form action="{{ route('familiares.update', ['familiar' => $familiar->getKey()]) }}" method="POST">
-                    @csrf
-                    @method('PUT')
+            <table class="table table-bordered table-striped text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>No</th>
+                        <th>ID Familiar</th>
+                        <th>ID Persona</th>
+                        <th>DNI</th>
+                        <th>Dirección</th>
+                        <th>ID Parentezco</th>
+                        <th>ID Niño</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($familiares as $index => $familiar)
+                    <tr>
+                        <td>{{ $index + 1 }}</td>
+                        <td>{{ $familiar->id_fam }}</td>
+                        <td>{{ $familiar->id_persona }}</td>
+                        <td>{{ $familiar->DNI }}</td>
+                        <td>{{ $familiar->dir }}</td>
+                        <td>{{ $familiar->id_parentezco }}</td>
+                        <td>{{ $familiar->id_ninio }}</td>
+                        <td>
+                            <a href="{{ route('familiares.edit', $familiar->id_fam) }}" class="btn btn-warning btn-sm">Editar</a>
 
-                    <div class="mb-3">
-                        <label class="form-label">ID Familiar</label>
-                        <input type="text" name="id_fam" class="form-control" value="{{ $familiar->id_fam }}" readonly>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">ID Persona</label>
-                        <input type="text" name="id_persona" class="form-control" value="{{ $familiar->id_persona }}">
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">DNI</label>
-                        <input type="text" name="DNI" class="form-control" value="{{ $familiar->DNI }}">
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Dirección</label>
-                        <input type="text" name="dir" class="form-control" value="{{ $familiar->dir }}">
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">ID Parentezco</label>
-                        <input type="text" name="id_parentezco" class="form-control" value="{{ $familiar->id_parentezco }}">
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">ID Niño</label>
-                        <input type="text" name="id_ninio" class="form-control" value="{{ $familiar->id_ninio }}">
-                    </div>
-
-                    <div class="d-flex justify-content-between">
-                        <a href="{{ route('familiares.index') }}" class="btn btn-secondary">Cancelar</a>
-                        <button type="submit" class="btn btn-warning">Actualizar</button>
-                    </div>
-                </form>
-            </div>
+                            <form action="{{ route('familiares.destroy', $familiar->id_fam) }}" method="POST" style="display:inline-block;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
         </div>
     </div>
 </div>

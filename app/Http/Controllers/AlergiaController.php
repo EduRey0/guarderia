@@ -44,7 +44,6 @@ class AlergiaController extends Controller
     public function update(Request $request, Alergia $alergia)
     {
         $data = $request->validate([
-            'id_alergia' => 'required',
             'id_ingrediente' => 'required',
             'id_ninio' => 'required'
         ]);
