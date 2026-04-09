@@ -22,7 +22,7 @@ class FamiliarController extends Controller
     {
         $data = $request->validate([
             'id_persona' => 'required',
-            'DNI' => 'required|string|max:20',
+            'DNI' => 'required|string|max:20|unique:familiares,DNI',
             'dir' => 'required|string|max:255',
             'id_parentezco' => 'required',
             'id_ninio' => 'required'
@@ -34,21 +34,25 @@ class FamiliarController extends Controller
             ->with('success', 'Familiar registrado correctamente');
     }
 
-    public function show(Familiar $familiar)
+    public function show($id)
     {
+        $familiar = Familiar::findOrFail($id);
         return view('familiares.show', compact('familiar'));
     }
 
-    public function edit(Familiar $familiar)
+    public function edit($id)
     {
+        $familiar = Familiar::findOrFail($id);
         return view('familiares.edit', compact('familiar'));
     }
 
-    public function update(Request $request, Familiar $familiar)
+    public function update(Request $request, $id)
     {
+        $familiar = Familiar::findOrFail($id);
+
         $data = $request->validate([
             'id_persona' => 'required',
-            'DNI' => 'required|string|max:20',
+            'DNI' => 'required|string|max:20|unique:familiares,DNI,' . $id . ',id_fam',
             'dir' => 'required|string|max:255',
             'id_parentezco' => 'required',
             'id_ninio' => 'required'
@@ -60,8 +64,9 @@ class FamiliarController extends Controller
             ->with('success', 'Familiar actualizado correctamente');
     }
 
-    public function destroy(Familiar $familiar)
+    public function destroy($id)
     {
+        $familiar = Familiar::findOrFail($id);
         $familiar->delete();
 
         return redirect()->route('familiares.index')

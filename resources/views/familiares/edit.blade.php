@@ -11,8 +11,8 @@
 
             <div class="card-body p-4">
                 <form action="{{ route('familiares.update', ['familiare' => $familiar->id_fam]) }}" method="POST">
-                    @csrf
-                    @method('PUT')
+                @csrf
+                @method('PUT')
 
                     <div class="mb-3">
                         <label class="form-label">ID Familiar</label>
