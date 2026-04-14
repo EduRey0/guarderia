@@ -9,7 +9,12 @@ class AbonoController extends Controller
 {
     public function index()
     {
-        $abonos = Abono::all();
+        $abonos =Abono::join("registro_cuentas","registro_cuentas.id_regcuenta","abonos.id_regcuenta")
+        ->join("familiares","familiares.id_fam","registro_cuentas.id_fam")
+        ->join("ninios","ninios.id_ninio","familiares.id_ninio")
+        ->join("personas","personas.id_per","ninios.id_persona")
+        ->select("abonos.id_abono","abonos.cantidad","abonos.fecha","registro_cuentas.cuenta")
+        ->get();
         return view('abonos.index', compact('abonos'));
     }
 
