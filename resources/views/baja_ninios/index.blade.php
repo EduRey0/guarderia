@@ -24,7 +24,7 @@
                             <tr>
                                 <th>No</th>
                                 <th>ID Baja</th>
-                                <th>ID Niño</th>
+                                <th>Nombre Niño</th>
                                 <th>Motivo</th>
                                 <th>Fecha</th>
                                 <th>Acciones</th>
@@ -36,7 +36,7 @@
                                 <tr>
                                     <td class="fw-bold">{{ $loop->iteration }}</td>
                                     <td>{{ $baja->id_baja }}</td>
-                                    <td>{{ $baja->id_ninio }}</td>
+                                    <td>{{ $baja->nombre_ninio }}</td>
                                     <td>{{ $baja->motivo }}</td>
 
                                     <td>
@@ -48,11 +48,11 @@
                                     <td>
                                         <div class="d-flex justify-content-center gap-2">
                                             <a class="btn btn-warning btn-sm"
-                                               href="{{ route('baja_ninios.edit', $baja) }}">
+                                               href="{{ route('baja_ninios.edit', $baja->id_baja) }}">
                                                 Editar
                                             </a>
 
-                                            <form action="{{ route('baja_ninios.destroy', $baja) }}" method="POST">
+                                            <form action="{{ route('baja_ninios.destroy', $baja->id_baja) }}" method="POST">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-danger btn-sm"

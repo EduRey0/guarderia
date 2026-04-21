@@ -24,6 +24,7 @@
                             <tr>
                                 <th>No</th>
                                 <th>ID Menú</th>
+                                
                                 <th>ID Plato</th>
                                 <th>ID Ingrediente</th>
                                 <th>Acciones</th>

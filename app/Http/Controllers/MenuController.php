@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Menu;
+use App\Models\Plato;
+use App\Models\Ingrediente;
 use Illuminate\Http\Request;
 
 class MenuController extends Controller
@@ -15,7 +17,9 @@ class MenuController extends Controller
 
     public function create()
     {
-        return view('menus.create');
+        $platos = Plato::all();
+        $ingrediente = Ingrediente::all();
+        return view('menus.create', compact('platos', 'ingrediente'));
     }
 
     public function store(Request $request)

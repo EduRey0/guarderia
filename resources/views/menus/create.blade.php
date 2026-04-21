@@ -16,12 +16,22 @@
 
                         <div class="mb-3">
                             <label for="id_plato" class="form-label">ID Plato</label>
-                            <input type="text" class="form-control" id="id_plato" name="id_plato" placeholder="Ej. 1">
+                            <select name="id_plato" id="id_plato" class="form-control">
+                                    <option value="" disabled selected>Seleccionar Plato</option>
+                                    @foreach($platos as $plato)
+                                    <option value="{{ $plato->id_plato }}">{{ $plato->nombre }}</option>
+                                    @endforeach
+                                </select>
                         </div>
 
                         <div class="mb-3">
                             <label for="id_ingrediente" class="form-label">ID Ingrediente</label>
-                            <input type="text" class="form-control" id="id_ingrediente" name="id_ingrediente" placeholder="Ej. 1">
+                            <select name="id_ingrediente" id="id_ingrediente" class="form-control">
+                                    <option value="" disabled selected>Seleccionar Ingrediente</option>
+                                    @foreach($ingrediente as $ing)
+                                    <option value="{{ $ing->id_ingrediente }}">{{ $ing->nombre }}</option>
+                                    @endforeach
+                                </select>
                         </div>
 
                         <div class="d-grid">

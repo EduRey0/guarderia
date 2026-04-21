@@ -23,10 +23,10 @@
                         <thead class="table-dark">
                             <tr>
                                 <th>No</th>
-                                <th>ID</th>
                                 <th>Cantidad</th>
                                 <th>Fecha</th>
-                                <th>ID Registro Cuenta</th>
+                                <th>Nombre Niño</th>
+                                <th>Nombre Familiar</th>
                                 <th>Acciones</th>
                             </tr>
                         </thead>
@@ -35,23 +35,27 @@
                             @forelse($abonos as $abono)
                                 <tr>
                                     <td class="fw-bold">{{ $loop->iteration }}</td>
-                                    <td>{{ $abono->id_abono }}</td>
-                                    <td>{{ $abono->cantidad }}</td>
+
                                     <td>
                                         <span class="badge bg-info text-dark">
-                                            {{ $abono->fecha }}
+                                            ${{ $abono->cantidad }}
                                         </span>
                                     </td>
-                                    <td>{{ $abono->id_regcuenta }}</td>
+
+                                    <td>{{ $abono->fecha }}</td>
+
+                                    <td>{{ $abono->nombre_ninio }}</td>
+
+                                    <td>{{ $abono->nombre_familiar }}</td>
 
                                     <td>
                                         <div class="d-flex justify-content-center gap-2">
                                             <a class="btn btn-warning btn-sm"
-                                               href="{{ route('abonos.edit', $abono) }}">
+                                               href="{{ route('abonos.edit', $abono->id_abono) }}">
                                                 Editar
                                             </a>
 
-                                            <form action="{{ route('abonos.destroy', $abono) }}" method="POST">
+                                            <form action="{{ route('abonos.destroy', $abono->id_abono) }}" method="POST">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-danger btn-sm"

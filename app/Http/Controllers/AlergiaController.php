@@ -9,7 +9,11 @@ class AlergiaController extends Controller
 {
     public function index()
     {
-        $alergias = Alergia::all();
+       $alergias=Alergia::join('ingredientes','alergias.id_ingrediente','ingredientes.id_ingrediente')
+        ->join('ninios','alergias.id_ninio','ninios.id_ninio')
+        ->join('personas','ninios.id_persona','personas.id_persona')
+        ->select('alergias.id_alergia','ingredientes.nombre AS nombre_ingrediente','personas.nom AS nombre_ninio')
+        ->get();
         return view('alergias.index', compact('alergias'));
     }
 
