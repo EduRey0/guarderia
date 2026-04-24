@@ -14,11 +14,10 @@ use App\Http\Controllers\PersonaController;
 use App\Http\Controllers\PlatoController;
 use App\Http\Controllers\RegistroComidaController;
 use App\Http\Controllers\RegistroCuentaController;
+use Illuminate\Container\Attributes\Auth;
 use Illuminate\Http\Request;
 
-Route::get('/', function () {
-    return view('home');
-})->name('home');
+Route::get('/', [App\Http\Controllers\HomeController::class, 'index']);
 
 Route::resource("abonos", AbonoController::class);
 Route::resource("alergias", AlergiaController::class);
@@ -33,3 +32,6 @@ Route::resource("personas", PersonaController::class);
 Route::resource("platos", PlatoController::class);
 Route::resource("registro_comidas", RegistroComidaController::class);
 Route::resource("registro_cuentas", RegistroCuentaController::class);
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
