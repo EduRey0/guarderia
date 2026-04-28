@@ -23,7 +23,6 @@
                         <thead class="table-dark">
                             <tr>
                                 <th>No</th>
-                                <th>ID Baja</th>
                                 <th>Nombre Niño</th>
                                 <th>Motivo</th>
                                 <th>Fecha</th>
@@ -35,7 +34,6 @@
                             @forelse($baja_ninios as $baja)
                                 <tr>
                                     <td class="fw-bold">{{ $loop->iteration }}</td>
-                                    <td>{{ $baja->id_baja }}</td>
                                     <td>{{ $baja->nombre_ninio }}</td>
                                     <td>{{ $baja->motivo }}</td>
 
@@ -65,7 +63,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="6">No hay bajas registradas.</td>
+                                    <td colspan="5">No hay bajas registradas.</td>
                                 </tr>
                             @endforelse
                         </tbody>

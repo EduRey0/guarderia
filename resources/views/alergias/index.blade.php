@@ -23,7 +23,6 @@
                         <thead class="table-dark">
                             <tr>
                                 <th>No</th>
-                                <th>ID Alergia</th>
                                 <th>Nombre Ingrediente</th>
                                 <th>Nombre Niño</th>
                                 <th>Acciones</th>
@@ -34,7 +33,6 @@
                             @forelse($alergias as $alergia)
                                 <tr>
                                     <td class="fw-bold">{{ $loop->iteration }}</td>
-                                    <td>{{ $alergia->id_alergia }}</td>
                                     <td>{{ $alergia->nombre_ingrediente }}</td>
                                     <td>{{ $alergia->nombre_ninio }}</td>
 
@@ -58,7 +56,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5">No hay alergias registradas.</td>
+                                    <td colspan="4">No hay alergias registradas.</td>
                                 </tr>
                             @endforelse
                         </tbody>

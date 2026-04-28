@@ -4,14 +4,30 @@ namespace App\Http\Controllers;
 
 use App\Models\Familiar;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
 
 class FamiliarController extends Controller
 {
     public function index()
-    {
-        $familiares = Familiar::all();
-        return view('familiares.index', compact('familiares'));
-    }
+{
+    $familiares = Familiar::join('personas', 'familiares.id_persona', '=', 'personas.id_persona')
+        ->join('parentezcos', 'familiares.id_parentezco', '=', 'parentezcos.id_parentezco')
+        ->join('ninios', 'familiares.id_ninio', '=', 'ninios.id_ninio')
+        ->select(
+            'familiares.id_fam',
+
+            'personas.nom_persona as nombre_familiar',
+
+            'familiares.DNI',
+            'familiares.dir',
+            'parentezcos.descripcion as parentezco',
+            'ninios.nom_ninio as nombre_ninio'
+        )
+        ->get();
+
+    return view('familiares.index', compact('familiares'));
+}
 
     public function create()
     {

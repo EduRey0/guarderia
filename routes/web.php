@@ -9,12 +9,13 @@ use App\Http\Controllers\CentroEducativoController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\NinioController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\ParentezcoController;
 use App\Http\Controllers\PersonaController;
 use App\Http\Controllers\PlatoController;
 use App\Http\Controllers\RegistroComidaController;
 use App\Http\Controllers\RegistroCuentaController;
-use Illuminate\Container\Attributes\Auth;
+
 use Illuminate\Http\Request;
 
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index']);
