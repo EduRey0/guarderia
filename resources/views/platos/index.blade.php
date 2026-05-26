@@ -23,7 +23,6 @@
                         <thead class="table-dark">
                             <tr>
                                 <th>No</th>
-                                <th>ID Plato</th>
                                 <th>Nombre</th>
                                 <th>Precio</th>
                                 <th>Acciones</th>
@@ -34,7 +33,6 @@
                             @forelse($platos as $plato)
                                 <tr>
                                     <td class="fw-bold">{{ $loop->iteration }}</td>
-                                    <td>{{ $plato->id_plato }}</td>
                                     <td>{{ $plato->nombre }}</td>
                                     <td>
                                         <span class="badge bg-info text-dark">
@@ -62,7 +60,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5">No hay platos registrados.</td>
+                                    <td colspan="4">No hay platos registrados.</td>
                                 </tr>
                             @endforelse
                         </tbody>

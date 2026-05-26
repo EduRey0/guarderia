@@ -20,14 +20,14 @@
 
                 <div class="table-responsive">
                     <table class="table table-hover table-striped align-middle text-center">
+
                         <thead class="table-dark">
                             <tr>
                                 <th>No</th>
-                                <th>ID Niño</th>
+                                <th>Niño</th>
                                 <th>Matrícula</th>
                                 <th>Fecha</th>
-                                <th>ID Persona</th>
-                                <th>ID Centro</th>
+                                <th>Centro Educativo</th>
                                 <th>Acciones</th>
                             </tr>
                         </thead>
@@ -36,7 +36,13 @@
                             @forelse($ninios as $ninio)
                                 <tr>
                                     <td class="fw-bold">{{ $loop->iteration }}</td>
-                                    <td>{{ $ninio->id_ninio }}</td>
+
+                                    <td>
+                                        {{ $ninio->persona_nom }}
+                                        {{ $ninio->persona_ap }}
+                                        {{ $ninio->persona_am }}
+                                    </td>
+
                                     <td>{{ $ninio->matricula }}</td>
 
                                     <td>
@@ -45,21 +51,22 @@
                                         </span>
                                     </td>
 
-                                    <td>{{ $ninio->id_persona }}</td>
-                                    <td>{{ $ninio->id_centro }}</td>
+                                    <td>{{ $ninio->centro }}</td>
 
                                     <td>
                                         <div class="d-flex justify-content-center gap-2">
                                             <a class="btn btn-warning btn-sm"
-                                               href="{{ route('ninios.edit', $ninio) }}">
+                                               href="{{ route('ninios.edit', $ninio->id_ninio) }}">
                                                 Editar
                                             </a>
 
-                                            <form action="{{ route('ninios.destroy', $ninio) }}" method="POST">
+                                            <form action="{{ route('ninios.destroy', $ninio->id_ninio) }}" method="POST">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-danger btn-sm"
-                                                    onclick="return confirm('¿Seguro que deseas eliminar este niño?')">
+
+                                                <button type="submit"
+                                                        class="btn btn-danger btn-sm"
+                                                        onclick="return confirm('¿Seguro que deseas eliminar este niño?')">
                                                     Eliminar
                                                 </button>
                                             </form>
@@ -68,7 +75,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="7">No hay niños registrados.</td>
+                                    <td colspan="6">No hay niños registrados.</td>
                                 </tr>
                             @endforelse
                         </tbody>

@@ -6,12 +6,22 @@ use App\Models\Menu;
 use App\Models\Plato;
 use App\Models\Ingrediente;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class MenuController extends Controller
 {
     public function index()
     {
-        $menus = Menu::all();
+        $menus = DB::table('menus')
+            ->join('platos', 'menus.id_plato', '=', 'platos.id_plato')
+            ->join('ingredientes', 'menus.id_ingrediente', '=', 'ingredientes.id_ingrediente')
+            ->select(
+                'menus.*',
+                'platos.nombre as plato',
+                'ingredientes.nombre as ingrediente'
+            )
+            ->get();
+
         return view('menus.index', compact('menus'));
     }
 
@@ -19,6 +29,7 @@ class MenuController extends Controller
     {
         $platos = Plato::all();
         $ingrediente = Ingrediente::all();
+
         return view('menus.create', compact('platos', 'ingrediente'));
     }
 

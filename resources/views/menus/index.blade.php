@@ -20,13 +20,13 @@
 
                 <div class="table-responsive">
                     <table class="table table-hover table-striped align-middle text-center">
+
                         <thead class="table-dark">
                             <tr>
                                 <th>No</th>
-                                <th>ID Menú</th>
-                                
-                                <th>ID Plato</th>
-                                <th>ID Ingrediente</th>
+                                <th>Menú</th>
+                                <th>Plato</th>
+                                <th>Ingrediente</th>
                                 <th>Acciones</th>
                             </tr>
                         </thead>
@@ -35,25 +35,32 @@
                             @forelse($menus as $menu)
                                 <tr>
                                     <td class="fw-bold">{{ $loop->iteration }}</td>
+
                                     <td>{{ $menu->id_menu }}</td>
-                                    <td>{{ $menu->id_plato }}</td>
-                                    <td>{{ $menu->id_ingrediente }}</td>
+
+                                    <td>{{ $menu->plato }}</td>
+
+                                    <td>{{ $menu->ingrediente }}</td>
 
                                     <td>
                                         <div class="d-flex justify-content-center gap-2">
+
                                             <a class="btn btn-warning btn-sm"
-                                               href="{{ route('menus.edit', $menu) }}">
+                                               href="{{ route('menus.edit', $menu->id_menu) }}">
                                                 Editar
                                             </a>
 
-                                            <form action="{{ route('menus.destroy', $menu) }}" method="POST">
+                                            <form action="{{ route('menus.destroy', $menu->id_menu) }}" method="POST">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-danger btn-sm"
-                                                    onclick="return confirm('¿Seguro que deseas eliminar este menú?')">
+
+                                                <button type="submit"
+                                                        class="btn btn-danger btn-sm"
+                                                        onclick="return confirm('¿Seguro que deseas eliminar este menú?')">
                                                     Eliminar
                                                 </button>
                                             </form>
+
                                         </div>
                                     </td>
                                 </tr>

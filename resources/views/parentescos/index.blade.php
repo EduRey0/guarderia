@@ -23,7 +23,6 @@
                         <thead class="table-dark">
                             <tr>
                                 <th>No</th>
-                                <th>ID Parentezco</th>
                                 <th>Nombre</th>
                                 <th>Acciones</th>
                             </tr>
@@ -33,7 +32,6 @@
                             @forelse($parentescos as $parentezco)
                                 <tr>
                                     <td class="fw-bold">{{ $loop->iteration }}</td>
-                                    <td>{{ $parentezco->id_parentezco }}</td>
                                     <td>{{ $parentezco->nombre }}</td>
 
                                     <td>
@@ -56,12 +54,13 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4">No hay parentescos registrados.</td>
+                                    <td colspan="3">No hay parentescos registrados.</td>
                                 </tr>
                             @endforelse
                         </tbody>
                     </table>
                 </div>
+
             </div>
         </div>
     </div>

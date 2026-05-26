@@ -12,6 +12,18 @@
 
             <div class="card-body p-4">
 
+                @if(session('success'))
+                    <div class="alert alert-success text-center">
+                        {{ session('success') }}
+                    </div>
+                @endif
+
+                @if(session('error'))
+                    <div class="alert alert-danger text-center">
+                        {{ session('error') }}
+                    </div>
+                @endif
+
                 <div class="d-flex justify-content-end mb-3">
                     <a class="btn btn-success" href="{{ route('centro_educativo.create') }}">
                         Registrar
@@ -20,11 +32,11 @@
 
                 <div class="table-responsive">
                     <table class="table table-hover table-striped align-middle text-center">
+
                         <thead class="table-dark">
                             <tr>
                                 <th>No</th>
-                                <th>ID Centro</th>
-                                <th>Nombre</th>
+                                <th>Centro Educativo</th>
                                 <th>Costo</th>
                                 <th>Acciones</th>
                             </tr>
@@ -33,9 +45,14 @@
                         <tbody>
                             @forelse($centros as $centro)
                                 <tr>
-                                    <td class="fw-bold">{{ $loop->iteration }}</td>
-                                    <td>{{ $centro->id_centro }}</td>
-                                    <td>{{ $centro->nom }}</td>
+                                    <td class="fw-bold">
+                                        {{ $loop->iteration }}
+                                    </td>
+
+                                    <td>
+                                        {{ $centro->nom }}
+                                    </td>
+
                                     <td>
                                         <span class="badge bg-info text-dark">
                                             ${{ number_format($centro->costo, 2) }}
@@ -44,25 +61,34 @@
 
                                     <td>
                                         <div class="d-flex justify-content-center gap-2">
+
                                             <a class="btn btn-warning btn-sm"
                                                href="{{ route('centro_educativo.edit', $centro) }}">
                                                 Editar
                                             </a>
 
-                                            <form action="{{ route('centro_educativo.destroy', $centro) }}" method="POST">
+                                            <form action="{{ route('centro_educativo.destroy', $centro) }}"
+                                                  method="POST">
+
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-danger btn-sm"
-                                                    onclick="return confirm('¿Seguro que deseas eliminar este centro educativo?')">
+
+                                                <button type="submit"
+                                                        class="btn btn-danger btn-sm"
+                                                        onclick="return confirm('¿Seguro que deseas eliminar este centro educativo?')">
                                                     Eliminar
                                                 </button>
+
                                             </form>
+
                                         </div>
                                     </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5">No hay centros registrados.</td>
+                                    <td colspan="4">
+                                        No hay centros registrados.
+                                    </td>
                                 </tr>
                             @endforelse
                         </tbody>

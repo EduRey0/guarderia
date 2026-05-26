@@ -4,12 +4,24 @@ namespace App\Http\Controllers;
 
 use App\Models\Ninio;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class NinioController extends Controller
 {
     public function index()
     {
-        $ninios = Ninio::all();
+        $ninios = DB::table('ninios')
+            ->join('personas', 'ninios.id_persona', '=', 'personas.id_persona')
+            ->join('centros', 'ninios.id_centro', '=', 'centros.id_centro')
+            ->select(
+                'ninios.*',
+                'personas.nom as persona_nom',
+                'personas.ap as persona_ap',
+                'personas.am as persona_am',
+                'centros.nom as centro'
+            )
+            ->get();
+
         return view('ninios.index', compact('ninios'));
     }
 

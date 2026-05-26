@@ -4,12 +4,32 @@ namespace App\Http\Controllers;
 
 use App\Models\RegistroComida;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class RegistroComidaController extends Controller
 {
     public function index()
     {
-        $registros = RegistroComida::all();
+        $registros = DB::table('registro_comidas')
+
+            ->join('ninios', 'registro_comidas.id_ninio', '=', 'ninios.id_ninio')
+
+            ->join('personas', 'ninios.id_persona', '=', 'personas.id_persona')
+
+            ->join('platos', 'registro_comidas.id_plato', '=', 'platos.id_plato')
+
+            ->select(
+                'registro_comidas.*',
+
+                'personas.nom as ninio_nom',
+                'personas.ap as ninio_ap',
+                'personas.am as ninio_am',
+
+                'platos.nombre as plato'
+            )
+
+            ->get();
+
         return view('registro_comidas.index', compact('registros'));
     }
 

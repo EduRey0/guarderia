@@ -23,7 +23,6 @@
                         <thead class="table-dark">
                             <tr>
                                 <th>No</th>
-                                <th>ID Ingrediente</th>
                                 <th>Nombre</th>
                                 <th>Acciones</th>
                             </tr>
@@ -33,7 +32,6 @@
                             @forelse($ingredientes as $ingrediente)
                                 <tr>
                                     <td class="fw-bold">{{ $loop->iteration }}</td>
-                                    <td>{{ $ingrediente->id_ingrediente }}</td>
                                     <td>{{ $ingrediente->nombre }}</td>
 
                                     <td>
@@ -56,7 +54,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4">No hay ingredientes registrados.</td>
+                                    <td colspan="3">No hay ingredientes registrados.</td>
                                 </tr>
                             @endforelse
                         </tbody>

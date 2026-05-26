@@ -4,12 +4,23 @@ namespace App\Http\Controllers;
 
 use App\Models\RegistroCuenta;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class RegistroCuentaController extends Controller
 {
     public function index()
     {
-        $registros = RegistroCuenta::all();
+        $registros = DB::table('registro_cuentas')
+            ->join('familiares', 'registro_cuentas.id_fam', '=', 'familiares.id_fam')
+            ->join('personas', 'familiares.id_persona', '=', 'personas.id_persona')
+            ->select(
+                'registro_cuentas.*',
+                'personas.nom as familiar_nom',
+                'personas.ap as familiar_ap',
+                'personas.am as familiar_am'
+            )
+            ->get();
+
         return view('registro_cuentas.index', compact('registros'));
     }
 

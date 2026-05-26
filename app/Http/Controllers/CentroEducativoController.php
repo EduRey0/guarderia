@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\CentroEducativo;
 use Illuminate\Http\Request;
+use Illuminate\Database\QueryException;
 
 class CentroEducativoController extends Controller
 {
@@ -56,9 +57,15 @@ class CentroEducativoController extends Controller
 
     public function destroy(CentroEducativo $centro_educativo)
     {
-        $centro_educativo->delete();
+        try {
+            $centro_educativo->delete();
 
-        return redirect()->route('centro_educativo.index')
-            ->with('success', 'Centro educativo eliminado correctamente');
+            return redirect()->route('centro_educativo.index')
+                ->with('success', 'Centro educativo eliminado correctamente');
+
+        } catch (QueryException $e) {
+            return redirect()->route('centro_educativo.index')
+                ->with('error', 'No se puede eliminar este centro educativo porque tiene niños o registros relacionados.');
+        }
     }
 }
